@@ -1,33 +1,50 @@
-# MarketPulse AI — High-level public architecture
+# MarketPulse AI — Public system architecture
 
-This is a **conceptual description of a privately implemented research system**, not a public-code inventory or runnable deployment diagram. It deliberately excludes infrastructure endpoints and privileged implementation details.
+Updated 3 December 2026. Conceptual view of the private research implementation, not an executable deployment specification.
 
 ```mermaid
 flowchart TD
-    O[n8n workflow orchestration via MCP] -. bounded execution .-> P
-    O -. news pipeline .-> N
-    P[Approved market observations] --> V[Data quality and temporal checks]
-    V --> F[Feature research and ML baselines]
-    F --> R[Stored predictions and independent outcome evaluation]
-    N[Bounded news adapters] --> S[Source normalization and availability lineage]
-    S --> G[Chroma retrieval and citation checks]
-    S --> A[Four-role LangGraph research workflow]
-    G --> A
-    R --> U[Streamlit research presentation]
+    O[Authorized operator and assistants] --> N[n8n workflows / MCP]
+    N --> G{Request scope and approval}
+    G --> R[Read-only FastAPI]
+    G --> W[Authenticated staging FastAPI]
+    W --> M[Market and macro acquisition]
+    W --> I[News discovery and admission]
+    M --> V[Instrument / quality / temporal validation]
+    I --> P[Financial NLP and event extraction]
+    V --> DB[(PostgreSQL)]
+    P --> DB
+    P --> C[(Chroma)]
+    C --> A[LangGraph: coordinator / collector / discovery / reviewer]
+    L[Local Ollama Llama] --> A
+    DB --> F[Feature engineering]
+    F --> Q[Quantile models and baselines]
+    Q --> E[Calibration and retrospective evaluation]
+    R --> U[Streamlit / Plotly]
+    E --> U
     A --> U
-    D[Fixed synthetic portfolio fixtures] --> API[Bounded read-only FastAPI demo]
+    W --> J[Durable job receipts]
+    J --> N
 ```
 
-## Operational orchestration
+| Layer | Responsibility |
+|---|---|
+| Sources | Approved observations, regulatory filings and permitted news; discovery alone is not admission |
+| Data | Publication, availability, ingestion and analysis timestamps; canonical instrument/source identity; explicit missingness |
+| Operations | FastAPI/Pydantic contracts, server-side stage approval, bounded calls, staging database identity and job receipts |
+| AI | Financial NLP, vector/lexical retrieval, local LLM coordination, evidence review and withholding |
+| Research | Chronological evaluation, baselines, calibration, interval coverage and dependent-observation caveats |
+| Presentation | Streamlit research evidence and freshness; no live trade execution |
+| Reliability | n8n/MCP orchestration, scoped local workers, isolated test DBs, protected credentials and idempotent startup |
 
-The private local development environment uses self-hosted n8n in Docker with MCP-enabled workflow inspection and manual execution. FastAPI exposes bounded Python services; LangGraph remains responsible for research-agent coordination. A verified manual run processed ten synthetic news records with FinBERT and topic classification in disposable PostgreSQL (ten persisted analyses, zero failures, 48.19 seconds). Production scheduling, live intake and end-to-end RAG integration remain unverified.
+## Four research roles
+The coordinator selects a bounded permitted action. Collection retrieves approved evidence; web discovery is conditional. The reviewer checks identity, timing and source sufficiency. A single canonical filing can support a narrow document question, not a broad market conclusion. Checkpoints distinguish executed, skipped and rejected steps.
 
-## System boundaries
+## Operational evidence
+December executions demonstrated authenticated read-only research retrieval and bounded stored-filing hybrid retrieval. An intake workflow stored discovery metadata, while missing staging privileges blocked price refresh before external requests. The startup repair report records fresh-launch checks; reboot verification remains open.
 
-1. **Temporal evidence.** Publication, first-seen, availability, ingestion, association and NLP-completion times are not interchangeable. A historical result must not incorporate evidence that became available after its cutoff.
-2. **Forecasting separation.** Historical/news interpretation is not presented as causal proof of price movement. Stored model outputs are tested against simple baselines, without upgrading research models to production.
-3. **Four research responsibilities.** Coordination, bounded API news collection, permitted evidence discovery, and evidence review are defined in a shared workflow. Offline contract tests do not establish broad autonomous reliability.
-4. **Two demo modes.** The public material is a self-contained static case study. The private software also includes a bounded synthetic FastAPI research demo and a separate local-model evaluation mode; neither implies a live trading API.
-5. **Security.** Credentials and database privileges stay outside the public release. The private engineering workflow uses isolated tests and a disposable PostgreSQL environment; this is not a blanket security certification.
+The public static showcase, private synthetic API demonstration and private real-evidence mode are distinct. Readiness is distinct from liveness; operational success is distinct from predictive value.
 
-The source-controlled model quality report includes negative results. The current product status remains **Forecast NOT_READY** and **Production NO-GO**.
+See [workflow/API design](WORKFLOW_API_DESIGN.md), [engineering case study](ENGINEERING_CASE_STUDY.md) and [research evidence](RESEARCH_STATUS_2026-12-03.md).
+
+Forecast NOT_READY; Production NO-GO. No internal endpoints, credentials, private deployment configuration or raw data are published.
