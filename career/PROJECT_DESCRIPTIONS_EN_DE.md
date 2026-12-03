@@ -1,31 +1,29 @@
-# MarketPulse AI — CV, portfolio and LinkedIn descriptions
+# MarketPulse AI — CV, portfolio and interview descriptions
+Updated 3 December 2026.
 
 ## English — concise CV entry
-
 **MarketPulse AI | AI/ML & Research Engineering Portfolio**
 
-Engineered a private Python/PostgreSQL financial-research platform incorporating point-in-time feature validation, chronological ML baselines, a four-role LangGraph workflow, Chroma retrieval, Streamlit views and a bounded synthetic FastAPI demonstration. Integrated self-hosted n8n workflow automation and MCP-based execution; verified FinBERT/topic processing of ten synthetic records in disposable PostgreSQL. Implemented local regression/security checks and documented model-quality failures transparently. **Research/portfolio — not Production.**
+Developed an end-to-end Python research platform integrating PostgreSQL data pipelines, FastAPI/Pydantic REST contracts, n8n/MCP workflow orchestration, LangGraph multi-agent research, local Llama inference, FinBERT financial NLP, Chroma hybrid retrieval and Streamlit dashboards. Conducted chronological ML experiments, probabilistic forecasting, calibration and news-feature ablation on historical financial data. Implemented bounded staging operations, provenance checks, idempotency, job receipts and local regression testing. Documented model limitations and operational blockers transparently.
 
 ## Deutsch — Lebenslauf
-
 **MarketPulse AI | KI-/ML- und Research-Engineering-Portfolio**
 
-Entwicklung einer privaten Forschungsplattform mit Python und PostgreSQL, zeitbewusster Datenvalidierung, chronologischen ML-Benchmarks, Vier-Rollen-Workflow mit LangGraph, Chroma-Retrieval, Streamlit und einer begrenzten synthetischen FastAPI-Demo. Integration von selbst gehostetem n8n und MCP zur Workflow-Orchestrierung; erfolgreicher lokaler NLP-Test mit zehn synthetischen Nachrichten in einer isolierten PostgreSQL-Datenbank. Schwerpunkte: reproduzierbare lokale Tests, sicherer Datenzugriff und transparente Bewertung auch negativer Modellergebnisse. **Forschungsprojekt, kein Produktivsystem.**
+Entwicklung einer modularen Python-Forschungsplattform mit PostgreSQL-Datenpipelines, REST-Schnittstellen (FastAPI/Pydantic), n8n/MCP-Workflow-Orchestrierung, Multi-Agenten-Recherche mit LangGraph, lokaler Llama-Inferenz, Finanz-NLP mit FinBERT, hybridem Retrieval mit Chroma und Streamlit-Dashboards. Durchführung chronologischer ML-Experimente, probabilistischer Prognosen, Kalibrierung und Ablationsstudien auf historischen Finanzdaten. Umsetzung begrenzter Staging-Aufträge, Datenherkunftsprüfungen, Idempotenz, Ausführungsnachweisen und lokalen Regressionstests. Transparente Dokumentation von Modellgrenzen und operativen Hindernissen.
 
-## Accurate claims for interviews
+## Role-specific interview emphasis
+| Role | Relevant contribution |
+|---|---|
+| AI Engineer | Local LLM coordination, four-role graph, evidence eligibility, hybrid retrieval, citations, abstention |
+| ML Engineer | Chronological folds, empirical/EWMA baselines, quantile and conformal methods, calibration, reproducible evaluation |
+| Data Scientist | Historical event study, news-feature ablation, statistical diagnostics, uncertainty and negative findings |
+| Backend / Data Engineer | FastAPI contracts, PostgreSQL, data quality, n8n integration, bounded jobs, idempotency and operational diagnostics |
 
-- Point-in-time validation, data lineage and measured baselines
-- Four-role AI research workflow and conservative citations
-- Bounded HTTP/provider interactions and privacy-conscious UI
-- Local PostgreSQL/Docker/browser tests with explicit limits
-- Honest negative Llama evaluation: **0/20** valid answers in the attempted answerable sample
+## Evidence highlights
+- 629,939 historical price rows across 94 symbols; 131,132 retained headlines.
+- 430,398 retrospective probabilistic prediction records for 14 assets; separate 72-asset news ablation.
+- Bounded real-filing retrieval and negative evidence tests verified through n8n.
+- More than forty visible workflow definitions including tests and diagnostics, not forty production pipelines.
+- Original LLM benchmark failure and later synthetic extractive improvements are documented separately.
 
-- n8n/MCP workflow automation, FastAPI service integration and verified local NLP execution
-
-## Claims to avoid
-
-- Profitable, reliable or production-ready trading forecasts
-- Autonomous agents certified for live financial decisions
-- Real-time news or pricing coverage on this static portfolio website
-- Successful cloud CI when only local test receipts exist
-- A validated LLM answer-quality result when the original evaluation failed
+These are separate experiments, not independent samples. No production readiness, predictive edge, autonomous financial decisions or successful cloud CI claimed. See [December evidence](../docs/RESEARCH_STATUS_2026-12-03.md) and [engineering case study](../docs/ENGINEERING_CASE_STUDY.md).
