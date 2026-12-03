@@ -1,5 +1,13 @@
 # MarketPulse AI — Interview presentation notes
 
+## December 2026 — current interview narrative
+
+**English:** MarketPulse integrates data engineering, typed FastAPI services, n8n/MCP automation, financial NLP, local LLM research, Chroma retrieval and probabilistic ML. The important engineering achievement is the separation of operational success from scientific validity: authenticated workflow receipts distinguish blocked operations from successful work, even when both return HTTP 200. A retained regulatory filing was retrieved through hybrid search with local Llama coordination; irrelevant and historically unavailable evidence was withheld. Historical experiments include 629,939 price rows, 131,132 retained headlines and 430,398 probabilistic prediction records. The empirical baseline still has the lowest mean pinball loss and no significant improvement was demonstrated in the reported E1 comparison family. Recent data gaps, semantic RAG validation and prospective acceptance remain open.
+
+**Deutsch:** MarketPulse verbindet Data Engineering, typisierte FastAPI-Schnittstellen, n8n/MCP-Automatisierung, Finanz-NLP, lokale LLM-Recherche, Chroma-Retrieval und probabilistisches ML. Die technische Stärke liegt in der Trennung von operativem Erfolg und wissenschaftlicher Aussagekraft: Ausführungsnachweise unterscheiden erfolgreiche und blockierte Aufträge auch bei HTTP 200. Ein gespeichertes regulatorisches Dokument wurde mit hybridem Retrieval und lokaler Llama-Koordination gefunden; irrelevante oder zum Stichtag nicht verfügbare Nachweise wurden zurückgehalten. Historische Experimente umfassen 629.939 Kurszeilen, 131.132 Schlagzeilen und 430.398 probabilistische Prognosezeilen. Die empirische Baseline bleibt beim mittleren Pinball Loss am besten; ein signifikanter Vorteil wurde in E1 nicht nachgewiesen. Aktualität, semantische RAG-Validierung und prospektive Evaluation bleiben offen.
+
+See [architecture](../docs/ARCHITECTURE.md), [workflow/API design](../docs/WORKFLOW_API_DESIGN.md) and [December evidence](../docs/RESEARCH_STATUS_2026-12-03.md). The earlier November interview narrative below is retained as historical context.
+
 ## English — 3–5 minutes
 
 **Problem.** Financial forecasting demos can overstate performance, ignore simple baselines, and accidentally use information that was not available at the prediction time.
